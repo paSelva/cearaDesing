@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AddSecurityHeaders;
+use App\Http\Middleware\CountPageView;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Support\RoleHome;
 use Illuminate\Foundation\Application;
@@ -17,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(AddSecurityHeaders::class);
+        // Visitas do site público para o painel (agregadas, sem cookie e sem dado pessoal).
+        $middleware->web(append: [CountPageView::class]);
         // Só o domínio de APP_URL: outro Host recebe 400 (não vale em local nem nos testes).
         $middleware->trustHosts(
             at: fn () => ['^'.preg_quote((string) parse_url((string) config('app.url'), PHP_URL_HOST)).'$'],

@@ -394,6 +394,7 @@
                     <li><a href="https://www.cearadesign.org.br" class="site-link" rel="noopener">cearadesign.org.br</a></li>
                     <li><a href="https://www.instagram.com/cearatemdesign" class="site-link" rel="noopener">@cearatemdesign</a></li>
                 </ul>
+                <p class="w-full text-grafite/75">Site desenvolvido por <a href="https://www.instagram.com/tech.uni7" class="site-link font-semibold text-tinta" rel="noopener">Tech Uni7 (@tech.uni7)</a>.</p>
             </div>
         </footer>
     </body>

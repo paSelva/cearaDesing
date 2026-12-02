@@ -11,6 +11,9 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class CatalogOverviewWidget extends StatsOverviewWidget
 {
+    // Configuração da edição: depois dos números do prêmio.
+    protected static ?int $sort = 20;
+
     protected function getStats(): array
     {
         $edition = Edition::query()->where('year', Edition::YEAR)->first();
