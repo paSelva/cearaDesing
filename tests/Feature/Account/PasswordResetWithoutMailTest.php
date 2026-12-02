@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
+
 /*
  | Sem provedor de e-mail (MAIL_MAILER=log), a recuperação de senha prometeria um link que
  | nunca chega: as rotas saem do ar e o login mostra o contato da organização.
@@ -10,6 +12,9 @@ function withMailer(string $mailer): void
     putenv("MAIL_MAILER={$mailer}");
     $_ENV['MAIL_MAILER'] = $_SERVER['MAIL_MAILER'] = $mailer;
     test()->refreshApplication();
+    // A aplicação nova abre outra conexão, fora da transação do RefreshDatabase: sem esta
+    // transação, o que as requisições gravam (ex.: contagem de visitas) ficaria no banco de teste.
+    DB::beginTransaction();
 }
 
 afterEach(fn () => withMailer('array'));

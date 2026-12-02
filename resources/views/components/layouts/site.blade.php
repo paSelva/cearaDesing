@@ -38,6 +38,7 @@
             <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-sm">
                 <p>1º Prêmio Ceará Tem Design, realização da Associação Ceará Design.</p>
                 <a href="{{ url('/') }}" class="site-link font-semibold text-tinta">Voltar ao site do prêmio</a>
+                <p class="w-full text-grafite/75">Site desenvolvido por <a href="https://www.instagram.com/tech.uni7" class="site-link font-semibold text-tinta" rel="noopener">Tech Uni7 (@tech.uni7)</a>.</p>
             </div>
         </footer>
     </body>

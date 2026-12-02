@@ -54,6 +54,14 @@ describe('site público (P26)', function () {
         $this->get('/')->assertSee('55 a 60 pontos')->assertSee('48 a 54 pontos');
     });
 
+    it('crédito do desenvolvimento no rodapé da capa e das demais páginas', function (string $path) {
+        openEdition();
+
+        $this->get($path)->assertOk()
+            ->assertSee('Site desenvolvido por')
+            ->assertSee('<a href="https://www.instagram.com/tech.uni7" class="site-link font-semibold text-tinta" rel="noopener">Tech Uni7 (@tech.uni7)</a>', false);
+    })->with(['/', '/login', '/galeria', '/premiados']);
+
     it('menu fixo no topo na capa e nas demais páginas do site', function (string $path) {
         openEdition();
 
