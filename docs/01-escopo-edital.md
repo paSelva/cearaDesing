@@ -60,11 +60,12 @@ Período dos projetos: concluídos, lançados, publicados ou implementados **ent
 | 3.6 | Ilustração, Motion Design e Animação | Ilustração autoral ou aplicada, personagens, motion design, animação, narrativas visuais |
 | 3.7 | Estudantes — Design e Novos Talentos | Projetos de estudantes de cursos técnicos, tecnológicos ou de graduação em Design, incluindo projetos acadêmicos e TCC |
 | 3.8 | Organizações e Instituições | Empresas, instituições e organizações que usam design para transformar produtos, serviços, processos etc. A inscrição deve mostrar a contribuição do design e os resultados. |
-| 3.9 | Especial — Produto com Potencial de Exportação | Produtos cearenses com design, diferenciação, qualidade e potencial para mercados internacionais. O produto não precisa já ser exportado. |
+| 3.9 | Design de Ambientes e Expografia | Interiores residenciais, comerciais, corporativos e institucionais, design de ambientes, expografia, cenografia, museografia, exposições, estandes, vitrines, instalações e espaços temporários ou permanentes. **Incluída pela organização em 02/12/2026.** |
+| 3.10 | Especial — Produto com Potencial de Exportação | Produtos cearenses com design, diferenciação, qualidade e potencial para mercados internacionais. O produto não precisa já ser exportado. Era a 3.9 no edital publicado; passou a 3.10 em 02/12/2026. |
 
 Observações do edital:
 - **3.7:** se o projeto for premiado, a organização pode pedir comprovação do vínculo com a instituição de ensino (§3.7). **Confirmado (P9, 26/09/2026):** a 3.7 é **exclusiva para estudantes**, e estudantes **só podem concorrer na 3.7**. A regra usa o tipo de participante informado no cadastro (P4). ⚠️ **Essa regra é mais restritiva que o edital publicado**: o §2 permite estudantes sem limitar a categoria. Ela precisa ser comunicada aos participantes (P41).
-- **3.9:** a avaliação é feita por profissionais convidados com experiência em design, produtos, mercados e/ou internacionalização. Se houver parceria, podem ser indicados pela ApexBrasil ou por outras instituições (§3.9). A premiação não é certificação, não garante exportação e não dá ingresso automático em programas (§3.9).
+- **3.10 (3.9 no edital publicado):** a avaliação é feita por profissionais convidados com experiência em design, produtos, mercados e/ou internacionalização. Se houver parceria, podem ser indicados pela ApexBrasil ou por outras instituições (§3.9). A premiação não é certificação, não garante exportação e não dá ingresso automático em programas (§3.9).
 - Se o mesmo produto pode concorrer em mais de uma categoria: ⚠️ A definir (P10).
 
 ## 4. Inscrição (§4)
@@ -119,12 +120,12 @@ Pontos em aberto:
 - Cada categoria tem **3 jurados fixos**, que avaliam todos os projetos dela (P14, confirmado). Em caso de conflito, **a organização escolhe o substituto** daquele projeto (P47, confirmado).
 - A **organização atribui manualmente** os jurados de cada projeto (P15, confirmado em 26/09/2026).
 - Os jurados **veem a autoria e os créditos**, ou seja, a avaliação não é cega (P13, confirmado em 26/09/2026).
-- **Critérios das categorias 3.1–3.8:**
+- **Critérios das categorias 3.1–3.9:**
   1. Conceito e criatividade: qualidade da ideia, da abordagem e das soluções
   2. Qualidade do projeto: qualidade técnica, execução, coerência do resultado
   3. Adequação: o quanto a solução responde ao propósito, ao público e ao contexto
   4. Relevância: contribuição, impacto ou diferencial
-- **Critérios da 3.9:**
+- **Critérios da 3.10 (especial):**
   1. Design e diferenciação
   2. Qualidade do produto
   3. Potencial de mercado

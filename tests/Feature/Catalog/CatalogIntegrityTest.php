@@ -11,8 +11,8 @@ it('carrega as relações edição → categorias → critérios', function () {
 
     $edition = Edition::query()->with('categories.criteria')->sole();
 
-    expect($edition->categories)->toHaveCount(9)
-        ->and($edition->categories->sum(fn (Category $category): int => $category->criteria->count()))->toBe(36);
+    expect($edition->categories)->toHaveCount(10)
+        ->and($edition->categories->sum(fn (Category $category): int => $category->criteria->count()))->toBe(40);
 });
 
 it('protege unicidade de código, slug e ordem dos critérios no banco', function () {

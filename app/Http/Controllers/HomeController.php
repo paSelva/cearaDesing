@@ -31,7 +31,7 @@ final class HomeController extends Controller
             'resultsPublished' => $results->published($edition),
             'categories' => $categories,
             'defaultCriteria' => $categories->first(fn (Category $c) => $c->code === '3.1')?->criteria ?? collect(),
-            'exportCategory' => $categories->first(fn (Category $c) => $c->code === '3.9'),
+            'exportCategory' => $categories->first(fn (Category $c) => $c->slug === 'produto-potencial-exportacao'),
             // Prontos para receber conteúdo; hoje não há cadastro (⚠️ P27, P59).
             'partners' => collect(),
             'boardMembers' => collect(),
