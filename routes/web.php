@@ -8,6 +8,7 @@ use App\Http\Controllers\Jurado\AssignmentFileController;
 use App\Http\Controllers\Participant\DashboardController;
 use App\Http\Controllers\Participant\EntryController;
 use App\Http\Controllers\Participant\ProofController;
+use App\Http\Controllers\Participant\StudentProfessionalController;
 use App\Http\Controllers\ResultsController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,7 @@ Route::middleware(['auth', 'role:participante'])
     ->name('participant.')
     ->group(function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::post('/estudante-e-profissional', StudentProfessionalController::class)->name('student-professional');
 
         Route::post('/inscricoes', [EntryController::class, 'store'])->name('entries.store');
         Route::get('/inscricoes/{entry}', [EntryController::class, 'edit'])->name('entries.edit');

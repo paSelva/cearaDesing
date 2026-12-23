@@ -83,7 +83,12 @@ Cria `users` (role `participante`) + `participant_profiles`.
 
 ### `UpdateParticipantProfile`
 Atualiza o perfil do participante.
-- **Regra:** se ele tiver inscrição em categoria `is_student_only`, o `participant_type` não pode deixar de ser `estudante`, e vice-versa (P9). Recomendação: bloquear a troca nesse caso.
+- **Regra:** se ele tiver inscrição em categoria `is_student_only`, o `participant_type` não pode deixar de ser `estudante`, e vice-versa (P9). Recomendação: bloquear a troca nesse caso. Exceção: passar a `estudante_profissional` só amplia as categorias e é permitido (ver `EnableStudentProfessional`).
+
+### `EnableStudentProfessional`
+O próprio participante passa a conta de `estudante` ou `profissional` para `estudante_profissional` (P9).
+- **Regras:** só papel `participante` e só a partir desses dois tipos; o tipo de destino é fixo no servidor.
+- **Efeitos:** libera todas as categorias; documento e inscrições existentes não mudam. O botão aparece em `/participante` durante o período de inscrições.
 
 ### `RegisterVoter`
 Cria `users` (role `eleitor`) + `voter_profiles`.
@@ -121,7 +126,7 @@ O admin define uma nova senha para o jurado (P82).
 - **Regras:**
   - dentro do período de inscrições (`registration_starts_at` ≤ agora ≤ `registration_ends_at`, §7);
   - não existe outra inscrição do participante na mesma categoria (§4). Isso também é garantido pelo índice único;
-  - categoria 3.7 só para `estudante`, e `estudante` só na 3.7 (P9).
+  - categoria 3.7 só para `estudante` e `estudante_profissional`; `estudante` só na 3.7; `estudante_profissional` em todas (P9).
 - **Efeitos:** `entries` com status `rascunho` (Recomendação).
 
 ### `UpdateEntry`

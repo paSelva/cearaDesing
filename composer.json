@@ -79,6 +79,11 @@
         }
     },
     "config": {
+        "audit": {
+            "ignore": {
+                "PKSA-fzw3-cjhk-3239": "openspout: falha só na leitura de XLSX/ODS, que o sistema não usa. Correção só na série 5; o Filament exige ^4.23. Remover quando o Filament aceitar a 5."
+            }
+        },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,

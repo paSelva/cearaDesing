@@ -26,6 +26,22 @@
                     <dd class="mt-1">{{ $profile->city }}/{{ $profile->state }}</dd>
                 </div>
             </dl>
+
+            @error('participant_type')
+                <p class="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">{{ $message }}</p>
+            @enderror
+
+            @if ($registrationOpen && $profile->participant_type->canBecomeStudentProfessional())
+                <form method="POST" action="{{ route('participant.student-professional') }}" class="mt-4 max-w-2xl rounded-lg border border-tinta/15 p-6">
+                    @csrf
+                    <p class="font-medium">É estudante e também profissional de design?</p>
+                    <p class="mt-1 text-sm text-grafite/75">
+                        Atualize seu cadastro para inscrever projetos na categoria de estudantes e nas outras.
+                        A organização pode pedir comprovação do vínculo com a instituição de ensino.
+                    </p>
+                    <button type="submit" class="mt-4 rounded-md border border-tinta/25 px-4 py-2 text-sm font-semibold hover:border-tinta">Sou estudante e profissional</button>
+                </form>
+            @endif
         @endif
     </section>
 

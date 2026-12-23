@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Participant;
 
 use App\Actions\Entries\EntryGuard;
-use App\Enums\ParticipantType;
 use App\Enums\ProofRequestStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
@@ -19,13 +18,13 @@ final class DashboardController extends Controller
     {
         $user = $request->user();
         $edition = Edition::query()->where('year', Edition::YEAR)->first();
-        $isStudent = $user->participantProfile?->participant_type === ParticipantType::Estudante;
+        $type = $user->participantProfile?->participant_type;
 
         $categories = $edition === null
             ? collect()
             : Category::query()->where('edition_id', $edition->id)->orderBy('sort')->get()
-                // P9: estudante só vê a categoria exclusiva; os demais, só as outras.
-                ->filter(fn (Category $category) => $category->is_student_only === $isStudent)
+                // P9: só as categorias em que o participante pode concorrer.
+                ->filter(fn (Category $category) => $type?->canEnter($category) ?? ! $category->is_student_only)
                 ->values();
 
         return view('participant.dashboard', [
