@@ -80,6 +80,17 @@ describe('fluxo pelo site', function () {
             ->assertSee($student->name)
             ->assertDontSee($regular->name);
     });
+
+    it('mostra todas as categorias para estudante e profissional (P9)', function () {
+        $edition = openEdition();
+        $regular = regularCategory($edition);
+        $student = studentCategory($edition);
+
+        $this->actingAs(participant(ParticipantType::EstudanteProfissional))->get('/participante')
+            ->assertSee($student->name)
+            ->assertSee($regular->name)
+            ->assertDontSee('Sou estudante e profissional');
+    });
 });
 
 describe('upload acima do limite do PHP', function () {

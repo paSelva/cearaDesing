@@ -122,7 +122,7 @@ Todos os usuários ficam em `users`, com o papel em uma coluna `role` (T2). Os d
 | phone | varchar(20) | não | telefone/WhatsApp (P4) |
 | city | varchar(120) | não | (P4) |
 | state | char(2) | não | UF (P4) |
-| participant_type | enum(`profissional`,`escritorio_estudio_equipe_coletivo`,`estudante`,`empresa`,`instituicao`,`osc`) | não | Lista do §2 (P4) |
+| participant_type | enum(`profissional`,`escritorio_estudio_equipe_coletivo`,`estudante`,`empresa`,`instituicao`,`osc`,`estudante_profissional`) | não | Lista do §2 (P4) + tipo combinado (P9) |
 
 ### `judge_profiles`
 | Coluna | Tipo | Nulo | Observação |
@@ -181,7 +181,7 @@ Validação do CPF: só o dígito verificador (P42), com Turnstile e limite de 5
 
 **Índices e regras:**
 - **Único `(edition_id, category_id, user_id)`**: 1 projeto por categoria (§4).
-- Categoria com `is_student_only` só aceita `participant_type = estudante`, e o estudante só pode se inscrever em categoria `is_student_only` (P9). Essa regra fica na aplicação.
+- Categoria com `is_student_only` só aceita `participant_type` `estudante` ou `estudante_profissional`. O `estudante` só pode se inscrever em categoria `is_student_only`; o `estudante_profissional`, em todas (P9). Essa regra fica na aplicação.
 - O mesmo projeto pode ir para mais de uma categoria, sem bloqueio (P10). Cada inscrição é independente.
 
 **Arquivos (Media Library, tabela `media`):**

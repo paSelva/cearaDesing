@@ -10,7 +10,7 @@ Permitir que o participante inscreva um projeto por categoria, preencha os campo
 
 ### Critérios verificáveis
 
-1. O participante vê as categorias da edição 2026 e cria um rascunho em uma delas. Estudante vê e inscreve só na categoria exclusiva; os demais, só nas outras (P9).
+1. O participante vê as categorias da edição 2026 e cria um rascunho em uma delas. Estudante vê e inscreve só na categoria exclusiva; os demais, só nas outras (P9). Quem é estudante e também profissional vê e inscreve em todas (P9 revista, 23/12/2026).
 2. Uma inscrição por categoria por participante (§4), garantida também pelo índice único, inclusive em corrida entre requisições. O mesmo projeto pode ir para outra categoria (P10).
 3. Criar, editar, enviar e mexer em arquivos só dentro do período: de 28/09 00:00:00 a 28/10 23:59:59, horário de Fortaleza (§7, P77), lido da tabela `editions`.
 4. O rascunho aceita campos vazios. Para enviar, exige: os 5 textos do §4, resposta sim/não sobre IA e a descrição quando "sim" (§8), pelo menos 1 imagem (§4) e os 6 aceites do §8.

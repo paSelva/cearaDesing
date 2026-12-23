@@ -113,6 +113,16 @@ describe('CreateEntryDraft', function () {
             expect($entry->exists)->toBeTrue();
         });
 
+        it('estudante e profissional inscreve na 3.7 e nas outras com a mesma conta (P9)', function () {
+            $edition = openEdition();
+            $user = participant(ParticipantType::EstudanteProfissional);
+
+            app(CreateEntryDraft::class)->handle($user, studentCategory($edition));
+            app(CreateEntryDraft::class)->handle($user, regularCategory($edition));
+
+            expect($user->entries()->count())->toBe(2);
+        });
+
         it('recusa categoria de outra edição', function () {
             $edition = openEdition();
             $old = Edition::factory()->make();

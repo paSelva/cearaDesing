@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Actions\Entries;
 
 use App\Enums\EntryStatus;
-use App\Enums\ParticipantType;
 use App\Enums\Role;
 use App\Models\Category;
 use App\Models\Entry;
@@ -48,17 +47,16 @@ final class CreateEntryDraft
         }
     }
 
-    /** 3.7 é exclusiva para estudantes e estudantes só concorrem na 3.7 (P9). */
+    /** Quem pode concorrer em cada categoria (P9): regra em ParticipantType::canEnter(). */
     private function ensureStudentRule(User $participant, Category $category): void
     {
-        $isStudent = $participant->participantProfile->participant_type === ParticipantType::Estudante;
-
-        if ($category->is_student_only && ! $isStudent) {
-            throw ValidationException::withMessages(['category' => 'Esta categoria é exclusiva para estudantes.']);
+        if ($participant->participantProfile->participant_type->canEnter($category)) {
+            return;
         }
 
-        if (! $category->is_student_only && $isStudent) {
-            throw ValidationException::withMessages(['category' => 'Estudantes concorrem somente na categoria exclusiva para estudantes.']);
-        }
+        throw ValidationException::withMessages(['category' => $category->is_student_only
+            ? 'Esta categoria é exclusiva para estudantes.'
+            : 'Quem se cadastrou só como estudante concorre somente na categoria exclusiva para estudantes.',
+        ]);
     }
 }
